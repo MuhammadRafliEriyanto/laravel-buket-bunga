@@ -1,0 +1,482 @@
+/* ===========================================
+🌸 Navbar Styling
+=========================================== */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Saat di-scroll, navbar jadi solid */
+.custom-navbar.scrolled {
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Link styling */
+.nav-link {
+    color: #444 !important;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #e83e8c !important;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #e83e8c;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Active link */
+.active-link {
+    color: #e83e8c !important;
+}
+
+/* Tombol utama */
+.btn-pink {
+    background-color: #e83e8c;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-pink:hover {
+    background-color: #d63384;
+    color: #fff;
+}
+
+/* ===========================================
+🌺 Welcome Landing Page
+=========================================== */
+.text-pink { color: #e83e8c; }
+.bg-pink { background-color: #e83e8c !important; }
+.btn-pink {
+    background-color: #e83e8c;
+    color: #fff;
+    border: none;
+}
+.btn-pink:hover {
+    background-color: #d63384;
+    color: #fff;
+}
+
+/* 🌸 Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: url('https://media.istockphoto.com/id/2226929840/id/foto/tersenyum-wanita-dewasa-pertengahan-dengan-gaun-oranye-mengatur-buket-berwarna-warni-di-dapur.jpg?s=612x612&w=0&k=20&c=pE4_kNcQcH8Rmgc4QprWgmZ_z6_efliTVWu3klrEufk=') center/cover no-repeat;
+}
+
+.hero-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+.hero-section .content {
+    z-index: 2;
+}
+
+/* 🌺 Colors */
+.text-pink {
+    color: #e83e8c !important;
+}
+
+.bg-pink {
+    background-color: #e83e8c !important;
+}
+
+/* 🌼 Buttons */
+.btn-pink {
+    background-color: #e83e8c;
+    border: none;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-pink:hover {
+    background-color: #d63384;
+    transform: translateY(-2px);
+}
+
+/* ===========================================
+🌸 About Section Animations & Hover
+=========================================== */
+
+/* Fade in up saat scroll */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card hover efek lebih hidup */
+.about-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-8px) rotateZ(-1deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Gambar di dalam card sedikit goyang & zoom */
+.card-img-hover {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-img-hover:hover {
+    transform: scale(1.15) rotateZ(-3deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 768px) {
+    .card-img-hover:hover {
+        transform: scale(1.08) rotateZ(0deg);
+    }
+}
+
+/* ===========================================
+🌺 Galeri Kategori Buket (Tabs)
+=========================================== */
+.nav-pills {
+    border-bottom: 2px solid transparent; /* ✅ tetap ada ruang bawah agar layout stabil */
+    margin-top: 0;
+    margin-bottom: 2rem;
+    gap: 0.4rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Tombol tab */
+.nav-pills .nav-link {
+    border-radius: 30px;
+    padding: 0.6rem 1.2rem;
+    margin: 0.2rem;
+    font-weight: 500;
+    color: #e83e8c;
+    border: 1px solid #e83e8c;
+    background-color: #fff;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+}
+
+/* ✅ pseudo-element bawah disembunyikan, tapi tetap menjaga jarak */
+.nav-pills .nav-link::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: transparent !important;
+}
+
+/* Hover efek lembut */
+.nav-pills .nav-link:hover {
+    background-color: #fce4ec;
+    color: #e83e8c;
+    box-shadow: 0 3px 8px rgba(232, 62, 140, 0.2);
+}
+
+/* Tab aktif */
+.nav-pills .nav-link.active {
+    background-color: #e83e8c;
+    color: #fff !important;
+    border-color: #e83e8c;
+    box-shadow: 0 4px 10px rgba(232, 62, 140, 0.4);
+}
+
+/* Hilangkan outline */
+.nav-pills .nav-link:focus,
+.nav-pills .nav-link:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ✅ Tambahkan jarak bawah agar konten tidak kepotong */
+.tab-content {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem; /* ✅ kurangi jarak ke footer */
+    padding-bottom: 0;   /* ✅ hapus padding ekstra */
+    overflow: visible;
+}
+
+.tab-pane {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Gambar galeri */
+.gallery-img {
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .nav-pills {
+        flex-direction: column;
+    }
+
+    .nav-pills .nav-link {
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+}
+
+/* ===========================================
+🌷 Footer Rizqa Collection — Fix White Space
+=========================================== */
+
+/* Pastikan halaman penuh dan footer selalu nempel di bawah */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+}
+
+/* Bungkus seluruh isi agar layout tetap proporsional */
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Main otomatis isi ruang di antara navbar dan footer */
+main {
+    flex: 1 0 auto;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* 🌸 Footer Styling */
+footer {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #212529, #111);
+    color: #f8f9fa;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+    margin-top: auto; /* Pastikan footer selalu di bawah */
+}
+
+/* Teks dan elemen footer */
+footer h5 {
+    color: #e83e8c;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+footer p {
+    color: #ddd;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+}
+
+footer a {
+    color: #f8f9fa;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+footer a:hover {
+    color: #e83e8c;
+    transform: translateY(-2px);
+}
+
+footer hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Bagian hak cipta bawah */
+footer .text-center p {
+    color: #bbb;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Efek hover ikon sosial media */
+.hover-social {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hover-social:hover {
+    color: #e83e8c !important;
+    transform: translateY(-3px);
+}
+
+/* Hilangkan kemungkinan scroll putih di bawah footer */
+html {
+    overflow-y: auto;
+}
+body {
+    overflow-x: hidden;
+    background-color: #fff;
+}
+
+/* Responsif footer tetap rapi */
+@media (max-width: 768px) {
+    footer {
+        text-align: center;
+    }
+}
+
+
+/*========Login & Register CSS========*/
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 2.5rem 2rem 3rem 2rem; /* padding bawah lebih besar */
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    border: 3px solid #e83e8c; /* border pink */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    /* hilangkan justify-content: center agar container menyesuaikan tinggi konten */
+    min-height: auto; /* tinggi otomatis sesuai konten */
+}
+
+.auth-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(232,62,140,0.15);
+}
+
+.auth-container h2 {
+    color: #e83e8c;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 1rem; /* jarak antar field */
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #e83e8c;
+    box-shadow: 0 0 10px rgba(232,62,140,0.2);
+}
+
+.btn-pink {
+    background-color: #e83e8c;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-pink:hover {
+    background-color: #d63384;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(232,62,140,0.3);
+}
+
+/* Link "Sudah punya akun? Login" atau "Buat akun" */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.auth-footer .text-dark {
+    color: #333;
+}
+
+.auth-footer .text-pink {
+    color: #e83e8c;
+    font-weight: 600;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.auth-footer .text-pink:hover {
+    transform: translateY(-2px);
+    color: #d63384;
+}
+
+/* Animasi fade-in untuk container */
+.auth-container.animate__animated {
+    animation-duration: 0.8s;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .auth-wrapper {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    .auth-container {
+        max-width: 100%;
+        min-height: auto; /* tinggi otomatis sesuai konten */
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-pink {
+        padding: 0.6rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Optional: field nomor HP agar rapi di semua device */
+.form-control.phone-input {
+    padding-left: 0.75rem;
+}
+
+/* Fokus input nomor HP sama dengan field lain */
+.form-control.phone-input:focus {
+    border-color: #e83e8c;
+    box-shadow: 0 0 10px rgba(232,62,140,0.2);
+}
+
+
+/* Animations */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
